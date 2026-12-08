@@ -3,28 +3,25 @@
 ## Why table names are mapped to lowercase
 
 MySQL on Windows (and macOS) stores table names in lowercase (`lower_case_table_names=1`), so a
-database created locally contains `setting`, `navitem`, `legalsection`, ... When that database is
+database created locally contains `setting`, `ethospoint`, `completedhome`, ... When that database is
 copied to a Linux server, the names stay lowercase, and on Linux table names are case-sensitive.
 
 Every model in `prisma/schema.prisma` therefore has an explicit `@@map("lowercase_name")`.
-Without it Prisma queries `Setting`, `NavItem`, ... and fails with
+Without it Prisma queries `Setting`, `EthosPoint`, ... and fails with
 `P2021: The table 'Setting' does not exist in the current database`.
 
 Index and foreign-key names are pinned with `map:` to the names that already exist in the
 database, so the schema matches the database exactly and no database change is needed.
 
-## One-time database step: slide mobile images (added 2026-11-26)
+## Tables of the Bhojwani Developers site (redesign, 2026-12-08)
 
-Each Residences slide has a "Mobile image" (shown full-screen on phones). It needs one new column.
-The statement only **adds** a column with an empty default; no existing rows or values change.
-Run it once on the production database **before** deploying the code that uses it:
+The site uses seven tables: `admin`, `setting`, `media`, `ethospoint`, `completedhome`,
+`upcominglocation` and `document`. The old "The Grand" tables (`navitem`, `residenceslide`,
+`highlight`, `amenity`, `legalsection`, `legalparagraph`) are no longer used.
 
-```sql
-ALTER TABLE `residenceslide` ADD COLUMN `mobileImage` VARCHAR(255) NOT NULL DEFAULT '';
-```
-
-Afterwards `npm run db:check-drift` should print "No difference detected."
-(Without this column the new code fails with Prisma error P2022 "column does not exist".)
+On a **new, empty** database run `npm run db:push` and `npm run db:seed` once.
+On a database that still holds the old tables, `npm run db:check-drift` lists them as differences
+until they are dropped; back the database up before removing them.
 
 ## Deploying to production (`/var/www/bojwani`, PM2 process `bojwani`)
 
@@ -35,7 +32,7 @@ cd /var/www/bojwani
 git pull                     # or upload the changed files
 npm install                  # also runs "prisma generate" (postinstall)
 npm run db:check-drift       # expect: "No difference detected."
-npm run db:verify            # expect: OK for all 9 models
+npm run db:verify            # expect: OK for all 7 models
 ```
 
 Then build and restart:

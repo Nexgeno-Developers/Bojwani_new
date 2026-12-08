@@ -15,6 +15,9 @@ export const ALLOWED_TYPES: Record<string, string> = {
   "image/svg+xml": ".svg",
   "image/x-icon": ".ico",
   "image/vnd.microsoft.icon": ".ico",
+  "application/pdf": ".pdf",
+  "audio/mpeg": ".mp3",
+  "audio/mp3": ".mp3",
 };
 
 export const MAX_UPLOAD = 20 * 1024 * 1024;

@@ -9,6 +9,7 @@ interface M {
   url: string;
   originalName: string;
   size: number;
+  mimeType: string;
 }
 
 export default function MediaManager({ media }: { media: M[] }) {
@@ -33,16 +34,18 @@ export default function MediaManager({ media }: { media: M[] }) {
         <div className="row">
           {res && <span className={res.ok ? "alert ok" : "alert err"}>{res.message}</span>}
           <button className="btn primary" disabled={pending} onClick={() => ref.current?.click()}>
-            {pending ? "Working…" : "Upload images"}
+            {pending ? "Working…" : "Upload files"}
           </button>
         </div>
-        <input ref={ref} type="file" multiple accept="image/*" hidden onChange={(e) => e.target.files && upload(e.target.files)} />
+        <input ref={ref} type="file" multiple accept="image/*,application/pdf,audio/mpeg" hidden onChange={(e) => e.target.files && upload(e.target.files)} />
       </div>
       <div className="media-grid">
         {media.map((m) => (
           <figure key={m.id} className="card media">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={m.url} alt={m.originalName} loading="lazy" />
+            {m.mimeType.startsWith("image/") ? <img src={m.url} alt={m.originalName} loading="lazy" /> : (
+              <a className="file-tile" href={m.url} target="_blank" rel="noopener">{m.mimeType === "application/pdf" ? "PDF" : "MP3"}</a>
+            )}
             <figcaption>
               <span className="tiny" title={m.originalName}>{m.originalName}</span>
               <span className="tiny muted">{(m.size / 1024).toFixed(0)} KB</span>

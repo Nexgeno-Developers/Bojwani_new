@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { saveSettingsAction } from "@/lib/actions";
 import type { FieldDef } from "@/lib/cms-schema";
 import ImageField, { type MediaItem } from "./ImageField";
+import FileField from "./FileField";
 
 interface Props {
   fields: FieldDef[];
@@ -27,12 +28,13 @@ export default function SettingsForm({ fields, values, media }: Props) {
               <span>{f.label}</span>
               {f.type === "image" ? (
                 <ImageField name={f.key} value={values[f.key]} media={media} />
-              ) : f.type === "textarea" || f.type === "html" ? (
+              ) : f.type === "audio" ? (
+                <FileField name={f.key} value={values[f.key]} accept="audio/mpeg,.mp3" />
+              ) : f.type === "textarea" ? (
                 <textarea
                   name={f.key}
                   defaultValue={values[f.key]}
-                  rows={f.type === "html" ? 3 : Math.min(10, Math.max(3, Math.ceil((values[f.key] || "").length / 90) + 1))}
-                  className={f.type === "html" ? "mono" : undefined}
+                  rows={Math.min(10, Math.max(3, Math.ceil((values[f.key] || "").length / 90) + 1))}
                 />
               ) : f.type === "color" ? (
                 <input type="color" name={f.key} defaultValue={values[f.key]} className="color" />

@@ -11,7 +11,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   return (
     <div className="shell">
       <aside className="side">
-        <Link href="/admin" className="brand-mark small">THE GRAND</Link>
+        <Link href="/admin" className="brand-mark small">BHOJWANI</Link>
         <nav className="side-nav">
           <NavLink href="/admin">Dashboard</NavLink>
           <div className="side-h">Page sections</div>
@@ -19,11 +19,10 @@ export default async function PanelLayout({ children }: { children: React.ReactN
             <NavLink key={g.slug} href={`/admin/settings/${g.slug}`}>{g.title}</NavLink>
           ))}
           <div className="side-h">Lists</div>
-          <NavLink href="/admin/navigation">Navigation</NavLink>
-          <NavLink href="/admin/residences">Residence Slides</NavLink>
-          <NavLink href="/admin/highlights">Highlight Cards</NavLink>
-          <NavLink href="/admin/amenities">Amenity List</NavLink>
-          <NavLink href="/admin/legal">Legal Content</NavLink>
+          <NavLink href="/admin/ethos">Ethos Points</NavLink>
+          <NavLink href="/admin/completed-homes">Completed Homes</NavLink>
+          <NavLink href="/admin/upcoming-locations">Upcoming Locations</NavLink>
+          <NavLink href="/admin/documents">Documents</NavLink>
           <div className="side-h">Files & users</div>
           <NavLink href="/admin/media">Media Library</NavLink>
           <NavLink href="/admin/account">Admins & Password</NavLink>

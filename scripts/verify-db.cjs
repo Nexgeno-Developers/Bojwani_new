@@ -10,17 +10,15 @@ const prisma = new PrismaClient();
     setting: () => prisma.setting.findMany(),
     admin: () => prisma.admin.findMany({ select: { id: true } }),
     media: () => prisma.media.findMany(),
-    navItem: () => prisma.navItem.findMany(),
-    residenceSlide: () => prisma.residenceSlide.findMany(),
-    highlight: () => prisma.highlight.findMany(),
-    amenity: () => prisma.amenity.findMany(),
-    legalSection: () => prisma.legalSection.findMany({ include: { paragraphs: true } }),
-    legalParagraph: () => prisma.legalParagraph.findMany({ include: { section: { select: { id: true } } } }),
+    ethosPoint: () => prisma.ethosPoint.findMany(),
+    completedHome: () => prisma.completedHome.findMany(),
+    upcomingLocation: () => prisma.upcomingLocation.findMany(),
+    document: () => prisma.document.findMany(),
   };
   let fail = 0;
   for (const [name, q] of Object.entries(checks)) {
-    try { const rows = await q(); console.log("OK  ", name.padEnd(15), rows.length, "rows"); }
-    catch (e) { fail++; console.log("FAIL", name.padEnd(15), e.code || "", (e.message || "").split("\n").pop()); }
+    try { const rows = await q(); console.log("OK  ", name.padEnd(17), rows.length, "rows"); }
+    catch (e) { fail++; console.log("FAIL", name.padEnd(17), e.code || "", (e.message || "").split("\n").pop()); }
   }
   await prisma.$disconnect();
   process.exit(fail ? 1 : 0);

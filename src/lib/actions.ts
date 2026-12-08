@@ -12,7 +12,7 @@ import { SESSION_COOKIE, SESSION_MAX_AGE, signSession } from "./session";
 import { ALL_FIELDS } from "./cms-schema";
 import { saveUpload, UPLOAD_DIR } from "./uploads";
 
-export type ActionResult = { ok: boolean; message: string; url?: string };
+export type ActionResult = { ok: boolean; message: string; url?: string; urls?: string[] };
 
 function refresh() {
   revalidatePath("/", "layout");
@@ -100,13 +100,13 @@ export async function saveSettingsAction(_prev: ActionResult | null, fd: FormDat
 
 /* ---------------- generic sortable lists ---------------- */
 
-type ListModel = "navItem" | "residenceSlide" | "highlight" | "amenity";
+type ListModel = "ethosPoint" | "completedHome" | "upcomingLocation" | "document";
 
 const LIST_FIELDS: Record<ListModel, Record<string, "string" | "boolean">> = {
-  navItem: { label: "string", target: "string", number: "string", showInNav: "boolean", showInIndex: "boolean" },
-  residenceSlide: { image: "string", mobileImage: "string", alt: "string", position: "string", active: "boolean" },
-  highlight: { title: "string", subtitle: "string", icon: "string", active: "boolean" },
-  amenity: { name: "string", icon: "string", active: "boolean" },
+  ethosPoint: { title: "string", text: "string", hideOnDesktop: "boolean", active: "boolean" },
+  completedHome: { name: "string", location: "string", image: "string", active: "boolean" },
+  upcomingLocation: { name: "string", text: "string", opensProject: "boolean", active: "boolean" },
+  document: { title: "string", subtitle: "string", pdf: "string", pages: "string", active: "boolean" },
 };
 
 type Row = Record<string, unknown> & { id?: number | null };
@@ -141,41 +141,6 @@ export async function saveListAction(model: ListModel, rows: Row[]): Promise<Act
   return { ok: true, message: "Saved. The website is updated." };
 }
 
-/* ---------------- legal ---------------- */
-
-export interface LegalInput {
-  id?: number | null;
-  title: string;
-  active: boolean;
-  paragraphs: { kind: string; content: string }[];
-}
-
-export async function saveLegalAction(sections: LegalInput[]): Promise<ActionResult> {
-  await requireAdmin();
-  await prisma.$transaction(async (tx) => {
-    await tx.legalParagraph.deleteMany({});
-    await tx.legalSection.deleteMany({});
-    for (const [i, s] of sections.entries()) {
-      await tx.legalSection.create({
-        data: {
-          title: String(s.title || "Untitled"),
-          active: Boolean(s.active),
-          sortOrder: i + 1,
-          paragraphs: {
-            create: (s.paragraphs || []).map((p, j) => ({
-              kind: ["numbered", "heading", "plain"].includes(p.kind) ? p.kind : "plain",
-              content: String(p.content || ""),
-              sortOrder: j + 1,
-            })),
-          },
-        },
-      });
-    }
-  });
-  refresh();
-  return { ok: true, message: "Saved. The website is updated." };
-}
-
 /* ---------------- media ---------------- */
 
 export async function uploadMediaAction(fd: FormData): Promise<ActionResult> {
@@ -183,10 +148,10 @@ export async function uploadMediaAction(fd: FormData): Promise<ActionResult> {
   const files = fd.getAll("file").filter((f): f is File => f instanceof File && f.size > 0);
   if (!files.length) return { ok: false, message: "Choose a file first." };
   try {
-    let last = "";
-    for (const f of files) last = (await saveUpload(f)).url;
+    const urls: string[] = [];
+    for (const f of files) urls.push((await saveUpload(f)).url);
     revalidatePath("/admin/media");
-    return { ok: true, message: files.length > 1 ? `${files.length} files uploaded.` : "Uploaded.", url: last };
+    return { ok: true, message: files.length > 1 ? `${files.length} files uploaded.` : "Uploaded.", url: urls[urls.length - 1], urls };
   } catch (e) {
     return { ok: false, message: e instanceof Error ? e.message : "Upload failed." };
   }
@@ -197,8 +162,10 @@ export async function deleteMediaAction(id: number): Promise<ActionResult> {
   const m = await prisma.media.findUnique({ where: { id } });
   if (!m) return { ok: false, message: "Not found." };
   const inUse =
-    (await prisma.setting.count({ where: { value: m.url } })) + (await prisma.residenceSlide.count({ where: { image: m.url } }));
-  if (inUse) return { ok: false, message: "This image is used on the website. Replace it there first." };
+    (await prisma.setting.count({ where: { value: m.url } })) +
+    (await prisma.completedHome.count({ where: { image: m.url } })) +
+    (await prisma.document.count({ where: { OR: [{ pdf: m.url }, { pages: { contains: m.url } }] } }));
+  if (inUse) return { ok: false, message: "This file is used on the website. Replace it there first." };
   await prisma.media.delete({ where: { id } });
   await fs.unlink(path.join(UPLOAD_DIR, path.basename(m.filename))).catch(() => {});
   revalidatePath("/admin/media");

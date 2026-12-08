@@ -9,20 +9,20 @@ export const getSettings = cache(async (): Promise<Settings> => {
   return s;
 });
 
+const order = [{ sortOrder: "asc" as const }, { id: "asc" as const }];
+
 export const getSiteContent = cache(async () => {
-  const [settings, nav, slides, highlights, amenities, legal] = await Promise.all([
+  const [settings, ethos, homes, upcoming, documents] = await Promise.all([
     getSettings(),
-    prisma.navItem.findMany({ orderBy: [{ sortOrder: "asc" }, { id: "asc" }] }),
-    prisma.residenceSlide.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { id: "asc" }] }),
-    prisma.highlight.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { id: "asc" }] }),
-    prisma.amenity.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { id: "asc" }] }),
-    prisma.legalSection.findMany({
-      where: { active: true },
-      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
-      include: { paragraphs: { orderBy: [{ sortOrder: "asc" }, { id: "asc" }] } },
-    }),
+    prisma.ethosPoint.findMany({ where: { active: true }, orderBy: order }),
+    prisma.completedHome.findMany({ where: { active: true }, orderBy: order }),
+    prisma.upcomingLocation.findMany({ where: { active: true }, orderBy: order }),
+    prisma.document.findMany({ where: { active: true }, orderBy: order }),
   ]);
-  return { settings, nav, slides, highlights, amenities, legal };
+  return { settings, ethos, homes, upcoming, documents };
 });
 
 export type SiteContent = Awaited<ReturnType<typeof getSiteContent>>;
+
+/** "a\nb\n" -> ["a", "b"] (used for page-image lists and address lines). */
+export const lines = (v: string) => v.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);

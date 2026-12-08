@@ -3,12 +3,15 @@
 import { useState, useTransition } from "react";
 import { saveListAction, type ActionResult } from "@/lib/actions";
 import ImageField, { type MediaItem } from "./ImageField";
-import IconField from "./IconField";
+import FileField from "./FileField";
+import ImagesField from "./ImagesField";
 
 export interface ColumnDef {
   key: string;
   label: string;
-  type: "text" | "textarea" | "image" | "icon" | "checkbox" | "select";
+  type: "text" | "textarea" | "image" | "file" | "images" | "checkbox" | "select";
+  /** For "file": what the file picker accepts, e.g. "application/pdf" */
+  accept?: string;
   options?: { value: string; label: string }[];
   help?: string;
   wide?: boolean;
@@ -17,7 +20,7 @@ export interface ColumnDef {
 type Row = Record<string, string | boolean | number | null> & { _k: string; id: number | null };
 
 interface Props {
-  model: "navItem" | "residenceSlide" | "highlight" | "amenity";
+  model: "ethosPoint" | "completedHome" | "upcomingLocation" | "document";
   columns: ColumnDef[];
   initial: Record<string, unknown>[];
   blank: Record<string, string | boolean>;
@@ -85,7 +88,7 @@ export default function ListEditor({ model, columns, initial, blank, itemLabel, 
           </div>
           <div className="item-grid">
             {columns.map((c) => (
-              <div className={c.wide || c.type === "image" || c.type === "icon" || c.type === "textarea" ? "field wide" : "field"} key={c.key}>
+              <div className={c.wide || c.type === "image" || c.type === "file" || c.type === "images" || c.type === "textarea" ? "field wide" : "field"} key={c.key}>
                 {c.type === "checkbox" ? (
                   <label className="check">
                     <input type="checkbox" checked={Boolean(r[c.key])} onChange={(e) => setField(i, c.key, e.target.checked)} /> {c.label}
@@ -95,8 +98,10 @@ export default function ListEditor({ model, columns, initial, blank, itemLabel, 
                     <span>{c.label}</span>
                     {c.type === "image" ? (
                       <ImageField value={String(r[c.key] ?? "")} media={media} onChange={(u) => setField(i, c.key, u)} />
-                    ) : c.type === "icon" ? (
-                      <IconField value={String(r[c.key] ?? "")} onChange={(v) => setField(i, c.key, v)} />
+                    ) : c.type === "file" ? (
+                      <FileField value={String(r[c.key] ?? "")} accept={c.accept} onChange={(v) => setField(i, c.key, v)} />
+                    ) : c.type === "images" ? (
+                      <ImagesField value={String(r[c.key] ?? "")} onChange={(v) => setField(i, c.key, v)} />
                     ) : c.type === "textarea" ? (
                       <textarea rows={3} value={String(r[c.key] ?? "")} onChange={(e) => setField(i, c.key, e.target.value)} />
                     ) : c.type === "select" ? (

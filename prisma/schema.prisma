@@ -32,7 +32,7 @@ model Setting {
   @@map("setting")
 }
 
-/// Uploaded files (images, QR codes, ...)
+/// Uploaded files (images, PDFs, music)
 model Media {
   id           Int      @id @default(autoincrement())
   filename     String   @db.VarChar(191)
@@ -45,76 +45,54 @@ model Media {
   @@map("media")
 }
 
-/// Top menu + "Experience" index entries
-model NavItem {
-  id          Int     @id @default(autoincrement())
-  label       String  @db.VarChar(100)
-  target      String  @db.VarChar(100)
-  number      String  @default("") @db.VarChar(10)
-  showInNav   Boolean @default(true)
-  showInIndex Boolean @default(true)
-  sortOrder   Int     @default(0)
+/// Points of the "Ethos" page
+model EthosPoint {
+  id            Int     @id @default(autoincrement())
+  title         String  @db.VarChar(191)
+  text          String  @db.Text
+  /// Hidden on wide (desktop) screens so the remaining points fit one page
+  hideOnDesktop Boolean @default(false)
+  active        Boolean @default(true)
+  sortOrder     Int     @default(0)
 
-  @@map("navitem")
+  @@map("ethospoint")
 }
 
-/// Images of the "Residences" slider
-model ResidenceSlide {
-  id          Int     @id @default(autoincrement())
-  image       String  @db.VarChar(255)
-  /// Phones only: shown full-screen instead of `image` ("" = use `image`)
-  mobileImage String  @default("") @db.VarChar(255)
-  alt         String  @default("") @db.VarChar(255)
-  position    String  @default("") @db.VarChar(50)
-  active      Boolean @default(true)
-  sortOrder   Int     @default(0)
+/// Cards of the "Completed Homes" page
+model CompletedHome {
+  id        Int     @id @default(autoincrement())
+  name      String  @db.VarChar(191)
+  location  String  @default("") @db.VarChar(191)
+  image     String  @db.VarChar(255)
+  active    Boolean @default(true)
+  sortOrder Int     @default(0)
 
-  @@map("residenceslide")
+  @@map("completedhome")
 }
 
-/// Cards of the "Highlights" section
-model Highlight {
+/// Entries of the "Upcoming Locations" page
+model UpcomingLocation {
+  id           Int     @id @default(autoincrement())
+  name         String  @db.VarChar(191)
+  text         String  @db.Text
+  /// Tapping this entry opens the project popup (The Grand sketch)
+  opensProject Boolean @default(false)
+  active       Boolean @default(true)
+  sortOrder    Int     @default(0)
+
+  @@map("upcominglocation")
+}
+
+/// Project documents (permissions / clearances): a PDF plus one image per page
+model Document {
   id        Int     @id @default(autoincrement())
   title     String  @db.VarChar(191)
   subtitle  String  @default("") @db.VarChar(255)
-  icon      String  @db.Text
+  pdf       String  @default("") @db.VarChar(255)
+  /// Page images, one URL per line (the first one is the thumbnail)
+  pages     String  @db.Text
   active    Boolean @default(true)
   sortOrder Int     @default(0)
 
-  @@map("highlight")
-}
-
-/// List of the "Amenities" section
-model Amenity {
-  id        Int     @id @default(autoincrement())
-  name      String  @db.VarChar(191)
-  icon      String  @db.Text
-  active    Boolean @default(true)
-  sortOrder Int     @default(0)
-
-  @@map("amenity")
-}
-
-/// Accordions of the "Legal / fine print" section
-model LegalSection {
-  id         Int              @id @default(autoincrement())
-  title      String           @db.VarChar(191)
-  active     Boolean          @default(true)
-  sortOrder  Int              @default(0)
-  paragraphs LegalParagraph[]
-
-  @@map("legalsection")
-}
-
-/// kind: "numbered" (auto numbered, restarts after a heading), "heading" or "plain"
-model LegalParagraph {
-  id        Int          @id @default(autoincrement())
-  sectionId Int
-  kind      String       @default("numbered") @db.VarChar(20)
-  content   String       @db.Text
-  sortOrder Int          @default(0)
-  section   LegalSection @relation(fields: [sectionId], references: [id], onDelete: Cascade, map: "LegalParagraph_sectionId_fkey")
-
-  @@index([sectionId], map: "LegalParagraph_sectionId_idx")
-  @@map("legalparagraph")
+  @@map("document")
 }

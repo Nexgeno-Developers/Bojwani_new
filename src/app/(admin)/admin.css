@@ -150,3 +150,11 @@ details textarea { margin-top: 6px; }
   .img-prev { width: 100%; height: 160px; }
   .para { grid-template-columns: 1fr; }
 }
+
+/* documents: page pictures + non-picture files */
+.pages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; margin-bottom: 10px; padding: 10px; background: #faf7f2; border: 1px solid var(--line); border-radius: 8px; }
+.page-item { margin: 0; }
+.page-item img { width: 100%; aspect-ratio: 595/842; object-fit: cover; object-position: top; display: block; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+.page-item figcaption { display: flex; align-items: center; justify-content: space-between; gap: 2px; margin-top: 4px; }
+.page-item .btn.icon { width: 24px; height: 24px; padding: 0; font-size: 13px; }
+.file-tile { display: grid; place-items: center; width: 100%; aspect-ratio: 4/3; background: #f0ebe2; color: var(--muted, #7a6847); font-weight: 600; letter-spacing: .12em; text-decoration: none; }

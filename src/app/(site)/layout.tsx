@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // Link previews (WhatsApp, LinkedIn, Facebook, X) show og:image, not the favicon.
   // Those apps cannot show SVG or ICO files, so such a favicon is skipped.
   const raster = (u: string) => (u && !/\.(svg|ico)(\?|$)/i.test(u) ? u : "");
-  const shareImage = raster(s.share_image) || raster(s.favicon) || raster(s.hero_image);
+  const shareImage = raster(s.share_image) || raster(s.landing_image) || raster(s.favicon);
   const shareTitle = s.share_title || s.site_title;
   return {
     metadataBase: base,
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: { index: true, follow: true },
     openGraph: {
       type: "website",
-      siteName: s.logo_text || s.site_title,
+      siteName: s.site_title,
       title: shareTitle,
       description: s.meta_description,
       url: base ? base.href : undefined,
@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
       ...(shareImage ? { images: [shareImage] } : {}),
     },
     ...(s.favicon ? { icons: { icon: s.favicon, shortcut: s.favicon, apple: s.favicon } } : {}),
-    appleWebApp: { capable: true, title: s.logo_text, statusBarStyle: "black" },
+    appleWebApp: { capable: true, title: s.site_title, statusBarStyle: "default" },
     formatDetection: { telephone: false },
   };
 }
@@ -57,13 +57,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap"
           rel="stylesheet"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: 'try{history.scrollRestoration="manual";}catch(_){}window.scrollTo(0,0);',
-          }}
         />
       </head>
       <body suppressHydrationWarning>

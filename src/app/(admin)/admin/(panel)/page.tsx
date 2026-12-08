@@ -3,21 +3,19 @@ import { prisma } from "@/lib/db";
 import { SETTING_GROUPS } from "@/lib/cms-schema";
 
 export default async function Dashboard() {
-  const [slides, highlights, amenities, legal, media, nav] = await Promise.all([
-    prisma.residenceSlide.count(),
-    prisma.highlight.count(),
-    prisma.amenity.count(),
-    prisma.legalSection.count(),
+  const [ethos, homes, upcoming, documents, media] = await Promise.all([
+    prisma.ethosPoint.count(),
+    prisma.completedHome.count(),
+    prisma.upcomingLocation.count(),
+    prisma.document.count(),
     prisma.media.count(),
-    prisma.navItem.count(),
   ]);
   const lists = [
-    { href: "/admin/navigation", title: "Navigation", n: nav, d: "Menu links & Experience index" },
-    { href: "/admin/residences", title: "Residence Slides", n: slides, d: "Images of the residences slider" },
-    { href: "/admin/highlights", title: "Highlight Cards", n: highlights, d: "Icon cards in Highlights" },
-    { href: "/admin/amenities", title: "Amenity List", n: amenities, d: "Amenities with icons" },
-    { href: "/admin/legal", title: "Legal Content", n: legal, d: "Disclaimer, T&C, privacy" },
-    { href: "/admin/media", title: "Media Library", n: media, d: "All uploaded images" },
+    { href: "/admin/ethos", title: "Ethos Points", n: ethos, d: "Points of the Ethos page" },
+    { href: "/admin/completed-homes", title: "Completed Homes", n: homes, d: "Picture cards with name and location" },
+    { href: "/admin/upcoming-locations", title: "Upcoming Locations", n: upcoming, d: "Locations and their descriptions" },
+    { href: "/admin/documents", title: "Documents", n: documents, d: "Permissions: PDFs and page pictures" },
+    { href: "/admin/media", title: "Media Library", n: media, d: "All uploaded pictures, PDFs and music" },
   ];
   return (
     <div className="stack">

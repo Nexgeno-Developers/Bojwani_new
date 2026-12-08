@@ -9,7 +9,7 @@ export default async function LoginPage() {
   return (
     <main className="login-wrap">
       <div className="login-card">
-        <div className="brand-mark">THE GRAND</div>
+        <div className="brand-mark">BHOJWANI</div>
         <p className="muted center">Website admin panel</p>
         <LoginForm />
       </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./admin.css";
 
 export const metadata: Metadata = {
-  title: "The Grand — Admin",
+  title: "Bhojwani Developers — Admin",
   robots: { index: false, follow: false },
 };
 
