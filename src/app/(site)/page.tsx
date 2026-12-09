@@ -348,7 +348,7 @@ export default async function SitePage() {
       )}
 
       <script id="docsData" type="application/json" dangerouslySetInnerHTML={{ __html: json(docs) }} />
-      <Script src="/site.js?v=5" strategy="afterInteractive" />
+      <Script src="/site.js?v=8" strategy="afterInteractive" />
     </>
   );
 }

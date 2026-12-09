@@ -15,6 +15,22 @@
 
   var home=$("home"),img=$("hbgImg"),bar=$("hbar"),intro=document.querySelector(".intro");
   if(!home)return;
+  /* first screen: scrolling down (wheel, trackpad, swipe up or the down keys) opens the home screen below it */
+  var land=$("landing");
+  if(land){
+    var ready=0,go=function(){if(land.hidden||Date.now()<ready)return;ready=Date.now()+1600;
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches){location.hash="#home";return}
+      /* slide like the other pages: the first screen moves up as the home screen comes in from below */
+      home.scrollTop=0;home.hidden=false;home.classList.add("slidein");land.classList.add("slideout");
+      setTimeout(function(){home.style.animation="none";location.hash="#home";land.classList.remove("slideout");home.classList.remove("slidein")},850)};
+    addEventListener("hashchange",function(){if(!land.hidden){ready=Date.now()+700;home.style.animation=""}});
+    land.querySelectorAll("a[href='#home']").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();go()})});
+    land.addEventListener("wheel",function(e){if(e.deltaY>4){e.preventDefault();go()}},{passive:false});
+    var ty=null;
+    land.addEventListener("touchstart",function(e){ty=e.touches[0].clientY},{passive:true});
+    land.addEventListener("touchmove",function(e){if(ty!==null&&ty-e.touches[0].clientY>40){ty=null;go()}},{passive:true});
+    addEventListener("keydown",function(e){if(!land.hidden&&["ArrowDown","PageDown"," ","Spacebar"].indexOf(e.key)>-1&&!(e.target&&e.target.closest&&e.target.closest("a,button,input,textarea,select"))){e.preventDefault();go()}});
+  }
   var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hasIO="IntersectionObserver" in window;
 
