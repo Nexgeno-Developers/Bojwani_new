@@ -51,7 +51,7 @@ export async function generateViewport(): Promise<Viewport> {
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -62,6 +62,13 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body suppressHydrationWarning>
+        {/* Tablets show the phone layout scaled up: --z = width / 430 upright, min(width / 430, height / 600) sideways (see site.css) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){function z(){var w=innerWidth,h=innerHeight,v=w>=h?Math.min(w/430,h/600):w/430;document.documentElement.style.setProperty("--z",String(Math.min(2.6,Math.max(1,v))))}z();addEventListener("resize",z)})();',
+          }}
+        />
         {children}
       </body>
     </html>

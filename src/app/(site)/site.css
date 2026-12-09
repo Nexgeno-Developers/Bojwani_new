@@ -57,6 +57,11 @@ body{margin:0;background:var(--ivory);color:var(--gold-ink);font-family:var(--sa
 /* ---------- home: sketch background, highlights sheet scrolls over it ---------- */
 .phone{--ph:100svh}
 @media(min-width:600px){.phone{--ph:min(100svh,940px)}}
+/* tablets: the phone layout, scaled up (--z is set in layout.tsx) */
+/* upright: fills the screen, --z = width / 430 */
+@media(min-width:768px) and (max-aspect-ratio:999/1000){.phone{max-width:none;margin-block:0;box-shadow:none;zoom:var(--z,1);width:calc(100vw / var(--z,1));height:calc(100svh / var(--z,1));--ph:calc(100svh / var(--z,1))}}
+/* tablet held sideways (768px to 991px): the phone layout across the full width, --z = min(width / 430, height / 600) */
+@media(min-width:768px) and (max-width:991px) and (min-aspect-ratio:1/1){.phone{max-width:none;margin-block:0;box-shadow:none;zoom:var(--z,1);width:calc(100vw / var(--z,1));height:calc(100svh / var(--z,1));--ph:calc(100svh / var(--z,1))}#home .pc{flex:0 0 min(72%,calc((var(--ph) - 230px) * .75))}}
 #home{background:var(--offwhite);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;animation:fadeIn .7s ease both}
 #home::-webkit-scrollbar{display:none}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -357,7 +362,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 .doccard.thumb .go{position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-size:26px;line-height:1;color:#9a8a6c;font-family:var(--sans);font-weight:300}
 
 /* ================= TABLET & DESKTOP ================= */
-@media (min-width:760px){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   body{background:#efe8dc}
   .phone{max-width:none!important;width:100%;height:100svh!important;margin:0!important;box-shadow:none!important;--ph:100svh!important;--gx:max(48px,calc((100vw - 1180px) / 2))}
   #home{scroll-snap-type:y proximity}
@@ -413,12 +418,12 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
   .dvpages img{max-width:860px}
   .dvbar{padding-left:40px!important;padding-right:40px!important}
 }
-@media (min-width:1100px){
+@media (min-width:1100px) and (min-aspect-ratio:1/1){
   .hl{grid-template-columns:repeat(3,1fr);column-gap:48px}
   .rail{grid-template-columns:repeat(4,1fr)}
 }
 /* wide (landscape) screens: keep portrait artwork whole */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   #landing{background:#e9e2d4}
   #landing::before{content:"";position:absolute;inset:-40px;background:var(--img-2) center/cover;filter:blur(28px) saturate(.9);opacity:.55}
   .bg{background-size:contain!important;background-position:center!important}
@@ -437,7 +442,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 
 .tg{padding:4px!important}
 .skimg .tgname{position:absolute;top:14px;left:max(16px,env(safe-area-inset-left,0px));font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.04em;color:#2e2412;text-shadow:0 0 12px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.9)}
-@media (min-width:760px){.skimg .tgname{font-size:26px;left:28px;top:22px}}
+@media (min-width:992px) and (min-aspect-ratio:1/1){.skimg .tgname{font-size:26px;left:28px;top:22px}}
 .tg{background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
 .tgdot{width:10px!important;height:10px!important;box-shadow:none!important}
 
@@ -449,16 +454,16 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 .office .ofcard .of-lbl{margin:14px 0 4px!important}
 .office .ofcard .of-mail{font-size:18px!important}
 .office .mrb::after{background:linear-gradient(180deg,rgba(248,244,236,.85) 0%,rgba(248,244,236,.15) 18%,rgba(248,244,236,0) 50%,rgba(248,244,236,.95) 70%,rgba(248,244,236,.97) 100%)!important}
-@media (min-width:760px){.office .ofcard{margin-bottom:auto!important}}
+@media (min-width:992px) and (min-aspect-ratio:1/1){.office .ofcard{margin-bottom:auto!important}}
 
 /* office: show the whole building, details below it */
-@media (max-width:759px){
+@media (max-width:991px), (max-aspect-ratio:999/1000){
 .office .mrb{background:#f5efe4 var(--img-5) center 58px/min(100%,calc((var(--ph) - 250px) * .753)) auto no-repeat!important}
 .office .mrb::after{background:linear-gradient(180deg,rgba(245,239,228,1) 0,rgba(245,239,228,1) 58px,rgba(245,239,228,0) 120px)!important}
 }
 
 /* office (phone): whole building visible, details written on the boundary wall */
-@media (max-width:759px){
+@media (max-width:991px), (max-aspect-ratio:999/1000){
 .office .mrb{background:#f5efe4 var(--img-4) center bottom/cover no-repeat!important}
 .office .mrb::after{background:linear-gradient(180deg,rgba(245,239,228,.9) 0,rgba(245,239,228,.5) 70px,rgba(245,239,228,0) 140px)!important}
 .office.pg{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 5.5svh)!important}
@@ -470,7 +475,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 }
 
 /* desktop office: full sketch left, details right, heading centred */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
 .office.pg{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:56px;align-items:start}
 .office .sh-head,.office .goldrule{grid-column:1/-1;width:auto!important;align-self:stretch!important;text-align:center}
 .office .mrb{position:relative!important;inset:auto!important;z-index:0!important;grid-column:1;grid-row:3;align-self:center;height:min(64svh,620px);transform:none!important;opacity:1!important;background:var(--img-5) center/contain no-repeat!important}
@@ -483,7 +488,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 
 /* office (phone): original sketch, address in one running line on the wall */
 .ofpic{display:none}
-@media (max-width:759px){
+@media (max-width:991px), (max-aspect-ratio:999/1000){
 .office .mrb,.office .ofcard{display:none!important}
 .office.pg{justify-content:flex-start!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)!important}
 .ofpic{display:block;position:relative;margin:auto 0;align-self:stretch}
@@ -494,7 +499,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 }
 
 /* office (phone): sketch fills the whole page behind the heading */
-@media (max-width:759px){
+@media (max-width:991px), (max-aspect-ratio:999/1000){
 .office.pg{min-height:var(--ph)!important;overflow:hidden}
 .ofpic{position:absolute!important;inset:0;margin:0!important;z-index:0}
 .ofpic img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center bottom!important}
@@ -502,13 +507,13 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 .office .sh-head,.office .goldrule{position:relative;z-index:2}
 }
 
-@media (max-width:759px){
+@media (max-width:991px), (max-aspect-ratio:999/1000){
 .ofwall{top:85.8%!important;height:8.8%!important;gap:3px!important;line-height:1.18!important}
 .ofwall span:first-child{font-size:clamp(12px,3.9vw,17px)!important;white-space:normal!important}
 .ofwall span:last-child{font-size:clamp(12px,3.7vw,16px)!important;font-weight:600}
 }
 
-@media (max-width:759px){
+@media (max-width:991px), (max-aspect-ratio:999/1000){
 .ofwall{top:86%!important;height:8.8%!important;gap:1px!important;line-height:1.12!important}
 .ofwall span:first-child{font-size:clamp(12px,3.9vw,17px)!important;white-space:normal!important;font-weight:600}
 .ofwall span:last-child{font-size:clamp(11px,3.6vw,16px)!important;font-weight:600}
@@ -527,23 +532,23 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 #landing>.ai,.hbg .ai{color:rgba(255,255,255,.5);bottom:max(6px,env(safe-area-inset-bottom,0px))}
 .pc .ph,.skimg,.ofpic{position:relative}
 .ofpic{position:absolute}
-@media(min-width:760px){.ai{font-size:8px}}
+@media (min-width:992px) and (min-aspect-ratio:1/1){.ai{font-size:8px}}
 .pc .ph span.ai{top:auto;left:auto;right:6px;bottom:5px;background:none;padding:0;text-transform:none;letter-spacing:.08em;font-size:6.5px;color:rgba(255,255,255,.6)}
 #landing>.ai{color:rgba(255,255,255,.6);text-shadow:0 0 2px rgba(0,0,0,.25)}
-@media(min-width:760px){.pc .ph span.ai{font-size:8px}}
+@media (min-width:992px) and (min-aspect-ratio:1/1){.pc .ph span.ai{font-size:8px}}
 
 /* artist's impression: a touch more visible */
 .ai,.pc .ph span.ai{font-size:8px!important;letter-spacing:.06em;font-weight:500;color:rgba(70,55,30,.72)!important;text-shadow:0 0 3px rgba(255,255,255,.9)}
 #landing>.ai,.pc .ph span.ai{color:rgba(255,255,255,.9)!important;text-shadow:0 0 3px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.4)}
 .hbg .ai{bottom:96px!important}
-@media(min-width:760px){.ai,.pc .ph span.ai{font-size:10px!important}.hbg .ai{bottom:78px!important}}
-@media(min-width:760px) and (min-aspect-ratio:1/1){.hbg .ai{bottom:38px!important}}
+@media (min-width:992px) and (min-aspect-ratio:1/1){.ai,.pc .ph span.ai{font-size:10px!important}.hbg .ai{bottom:78px!important}}
+@media(min-width:992px) and (min-aspect-ratio:1/1){.hbg .ai{bottom:38px!important}}
 
 /* keep landing + office notes clear of phone toolbars */
 #landing>.ai{bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
 .ofpic .ai{bottom:auto!important;top:calc(86% - 16px);color:rgba(255,255,255,.92)!important;text-shadow:0 0 3px rgba(0,0,0,.6),0 0 1px rgba(0,0,0,.5)}
 .ai-of{display:none}
-@media(min-width:760px){.office{position:relative}.ai-of{display:block;position:absolute!important;left:auto!important;top:auto!important;width:auto!important;bottom:24px!important;right:24px!important;z-index:6}#landing>.ai{bottom:28px!important}}
+@media (min-width:992px) and (min-aspect-ratio:1/1){.office{position:relative}.ai-of{display:block;position:absolute!important;left:auto!important;top:auto!important;width:auto!important;bottom:24px!important;right:24px!important;z-index:6}#landing>.ai{bottom:28px!important}}
 
 /* back arrow on the left */
 .hbar.nologo{justify-content:flex-start!important}
@@ -551,7 +556,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 
 /* ===== desktop (landscape) redesign — phone/tablet untouched ===== */
 .dk-only{display:none}
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .dk-only{display:block}
   /* shared: picture on the right, fading into the marble */
   .dkpic{position:absolute;top:0;bottom:0;right:6%;height:100%;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
@@ -620,7 +625,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
   .cm.full .skimg{flex:1 1 auto!important;min-height:0!important;height:auto;width:auto!important;align-self:center;aspect-ratio:900/1116!important;margin-bottom:18px;border:1px solid rgba(201,164,82,.45)!important;box-shadow:0 10px 30px rgba(60,44,14,.15)}
   .cm.full .skimg img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
 }
-@media (min-width:760px) and (min-aspect-ratio:1/1) and (prefers-reduced-motion:reduce){
+@media (min-width:992px) and (min-aspect-ratio:1/1) and (prefers-reduced-motion:reduce){
   .dkh .lt,.ofdk-ad span,.ofdk-lbl,.ofdk-mail,.dkx .dkx-arr{animation:none!important;opacity:1!important}
 }
 
@@ -635,12 +640,12 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 @keyframes sndw{0%,100%{opacity:.35}50%{opacity:1}}
 #snd:active{transform:scale(.92)}
 #docs:not([hidden])~#snd{display:none}
-@media(min-width:760px){#snd{width:42px;height:42px;top:28px;right:28px}#snd svg{width:21px;height:21px}}
+@media (min-width:992px) and (min-aspect-ratio:1/1){#snd{width:42px;height:42px;top:28px;right:28px}#snd svg{width:21px;height:21px}}
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){body:has(#sketch:not([hidden])) #snd,body:has(#docView:not([hidden])) #snd{display:none!important}}
+@media (min-width:992px) and (min-aspect-ratio:1/1){body:has(#sketch:not([hidden])) #snd,body:has(#docView:not([hidden])) #snd{display:none!important}}
 
 /* desktop: upcoming locations bigger, filling the page */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .soonpg{display:flex!important;flex-direction:column!important}
   .soonpg .up{flex:1;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:0 56px!important;align-content:center;margin:0!important;min-height:52%}
   .soonpg .up li{padding:44px 0 40px!important;border-top:1px solid rgba(201,164,82,.55)!important}
@@ -651,13 +656,13 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 }
 
 /* desktop: logo lines up with the big headings */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   #landing .brand{left:max(54px,var(--gx))!important}
   .hbar{padding-left:max(54px,var(--gx))!important}
 }
 
 /* ===== desktop: one typeface (Cormorant Garamond) + deep brushed bronze text ===== */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   :root{--bronze:linear-gradient(105deg,#4a2e12 0%,#7a4d22 16%,#9c6a35 30%,#6a411d 46%,#8f5f2f 62%,#553417 80%,#7f5327 100%)}
   .phone,.phone *:not(svg):not(path):not(g){font-family:"Cormorant Garamond",Georgia,serif!important}
   /* bronze on every piece of text */
@@ -685,7 +690,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 }
 
 /* desktop: pictures framed in brushed gold, no fading into the page */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .dkpic,.hbg i{-webkit-mask-image:none!important;mask-image:none!important}
   .dkpic{top:32px!important;bottom:32px!important;height:auto!important;border:3px solid transparent;border-image:var(--brushed) 1;box-shadow:0 14px 36px rgba(70,50,20,.18);background:#fff}
   .dkpic img{height:100%!important;width:auto!important}
@@ -699,7 +704,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 }
 
 /* desktop: side pictures full height again — gold line on the sides only, no fade */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .dkpic{top:0!important;bottom:0!important;right:6%!important;border:0!important;border-image:none!important;box-shadow:none!important;border-left:3px solid transparent!important;border-right:3px solid transparent!important;border-image:linear-gradient(180deg,#8a6a2f,#cfa955 18%,#f6e7b4 34%,#b8913f 50%,#ead08b 66%,#9c7a38 84%,#d6b66c) 0 1!important}
   .hbg i{top:0!important;bottom:0!important;right:6%!important;width:calc(var(--ph) * 1000 / 1186)!important;border:0!important;box-shadow:none!important;border-left:3px solid transparent!important;border-right:3px solid transparent!important;border-image:linear-gradient(180deg,#8a6a2f,#cfa955 18%,#f6e7b4 34%,#b8913f 50%,#ead08b 66%,#9c7a38 84%,#d6b66c) 0 1!important}
   #landing>.ai{bottom:12px!important;right:calc(6% + 14px)!important}
@@ -708,14 +713,14 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 }
 
 /* desktop ethos: drop "Homes, not just apartments"; remaining 4 as 2 over 2 */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .hl li.dk-hide{display:none!important}
   .hl{grid-template-columns:repeat(2,1fr)!important;column-gap:72px!important;max-width:1080px;margin-left:auto!important;margin-right:auto!important}
   .hl li,.hl li:nth-child(4),.hl li:nth-child(5){grid-column:auto!important}
 }
 
 /* desktop: one style everywhere — Cormorant italic in brushed bronze, like "Office." */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .phone *:not(svg):not(path):not(g):not(.lp){font-style:italic!important;text-transform:none!important}
   .phone :is(h1,h2,h3,.dkh,.lgh,.tgname,.cm h2,figcaption b){font-weight:500!important;letter-spacing:0!important}
   .sh-head h2,.legacy .sh-head h2,.office .sh-head h2{font-size:46px!important;letter-spacing:.01em!important}
@@ -725,10 +730,10 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
   .phone .dkh em .lt,.phone .lt:not(.lp){background:linear-gradient(160deg,#5e3a19 0%,#7a4d24 35%,#9a6939 70%,#8a5c2f 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
 }
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){.soonpg .up li{border-top:0!important;border-bottom:0!important}.soonpg .up li::before,.soonpg .up li::after,.soonpg .up .ln{display:none!important}}
+@media (min-width:992px) and (min-aspect-ratio:1/1){.soonpg .up li{border-top:0!important;border-bottom:0!important}.soonpg .up li::before,.soonpg .up li::after,.soonpg .up .ln{display:none!important}}
 
 /* desktop: The Grand laid out like pages 1 & 2 */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .cm.full .card{padding:0!important}
   .cm.full #skStep2{position:relative;height:100%}
   .cm.full #skStep2>h2,.cm.full #skStep2>.gr,.cm.full .tgname{display:none!important}
@@ -740,7 +745,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 }
 
 /* desktop: pictures on the LEFT, text on the right */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .phone{--tx:max(55vw, calc(6vw + var(--ph) * .85 + 56px))}
   .dkpic,.hbg i,.cm.full .skimg{right:auto!important;left:6%!important}
   .dkx,.ofdk-txt,.skdk{left:var(--tx)!important;max-width:calc(100% - var(--tx) - 48px)!important}
@@ -752,7 +757,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 }
 
 /* desktop: logo sits in the top-left corner of the picture */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   #landing .brand{left:calc(6vw + 26px)!important;top:26px!important;z-index:6}
   .hbar{padding-left:calc(6vw + 26px)!important;padding-top:26px!important}
   .hbar,.hbar.solid{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -760,7 +765,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 }
 
 /* ===== desktop round: even peeks, flat gold, centred legacy title, big caps headings ===== */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   /* 1 · every page shows only the top of the next one: handle + title + rule */
   .phone{--peek:158px}
   .pg0{box-sizing:border-box!important;height:calc(var(--ph) - var(--peek))!important;min-height:0!important;overflow:hidden}
@@ -787,9 +792,9 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
   .legacy h2.lgh{font-size:clamp(34px,3.6vw,54px)!important}
 }
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){#home .pc .ph{aspect-ratio:auto!important;height:calc(var(--ph) - var(--peek) - 262px)!important;min-height:180px}#home .rail{align-items:start}}
+@media (min-width:992px) and (min-aspect-ratio:1/1){#home .pc .ph{aspect-ratio:auto!important;height:calc(var(--ph) - var(--peek) - 262px)!important;min-height:180px}#home .rail{align-items:start}}
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .ofdk-title{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 30px);left:calc(6vw + var(--ph) * 900 / 1195 + 48px);right:48px;text-align:center}
   #home .ofdk-title h2{margin:0;padding-top:4px;font-size:clamp(62px,5.4vw,96px)!important;line-height:1!important;text-transform:uppercase!important;letter-spacing:.06em!important;font-weight:500!important;white-space:nowrap}
   #home .ofdk-title .goldrule{margin:14px 0 0!important}
@@ -797,15 +802,15 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
   .ofdk .dkh,.office .ofdk h2.dkh{font-size:clamp(44px,4.4vw,64px)!important}
 }
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   #home .ofdk-title h2{font-size:min(clamp(62px,5.4vw,96px), calc((100vw - 6vw - var(--ph) * 900 / 1195 - 96px) / 9.6))!important}
   .ofdk .dkh,.office .ofdk h2.dkh{font-size:clamp(40px,3.6vw,56px)!important}
   #home .office.pg::before{left:calc((6vw + var(--ph) * 900 / 1195 + 100vw) / 2)!important}
 }
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){.ofdk-title{right:76px!important}#home .ofdk-title h2{overflow:hidden}}
+@media (min-width:992px) and (min-aspect-ratio:1/1){.ofdk-title{right:76px!important}#home .ofdk-title h2{overflow:hidden}}
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   /* peek = handle + title only */
   .phone{--peek:calc(52px + clamp(62px,5.4vw,96px))}
   /* arrow right after "our homes..." */
@@ -817,13 +822,13 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
   #home .hl li{padding:30px 0!important}
 }
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .phone{--peek:calc(38px + clamp(62px,5.4vw,96px))}
   .pg0{height:calc(var(--ph) - var(--peek) - 30px - env(safe-area-inset-top,0px))!important}
 }
 
 /* desktop: the next page shows as plain title on its own background — no card edge, corners, shadow or handle */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   #home .sheet,#home .pg,#home .pg0{border-radius:0!important;box-shadow:none!important}
   #home .sheet::before,#home .pg::before{display:none!important}
   .ofdk{border-radius:0!important}
@@ -831,7 +836,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 
 /* desktop: pages are full height; only the next page's TITLE peeks up, on that page's own background */
 .teaser{display:none}
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .phone{--peek:0px}
   .pg0{height:calc(var(--ph) - 30px - env(safe-area-inset-top,0px))!important;position:relative}
   #home .pg{height:var(--ph)!important}
@@ -845,21 +850,21 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
   .intro .teaser{left:calc(50% - 0px)}
 }
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   #home .teaser b{text-transform:uppercase!important;font-style:italic!important;letter-spacing:.06em!important}
   #home .pg0,#home .pg:not(.office){padding-bottom:calc(clamp(62px,5.4vw,96px) + 34px)!important;box-sizing:border-box!important}
   #home .pc .ph{height:calc(var(--ph) - 262px - clamp(62px,5.4vw,96px) - 34px)!important}
 }
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   #home .teaser{border:2px solid #b08a3e;border-bottom:0;padding-top:30px;pointer-events:auto;cursor:pointer;box-shadow:0 -6px 18px rgba(80,58,20,.10)}
   #home .teaser::before{content:"";position:absolute;top:11px;left:50%;width:46px;height:4px;margin-left:-23px;border-radius:3px;background:#b08a3e;animation:tzNudge 2.4s ease-in-out infinite}
   @keyframes tzNudge{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
   #home .teaser:hover{box-shadow:0 -8px 22px rgba(80,58,20,.18)}
 }
-@media (min-width:760px) and (min-aspect-ratio:1/1) and (prefers-reduced-motion:reduce){#home .teaser::before{animation:none}}
+@media (min-width:992px) and (min-aspect-ratio:1/1) and (prefers-reduced-motion:reduce){#home .teaser::before{animation:none}}
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   #home .teaser{border-radius:30px 30px 0 0;padding:26px 36px 0;overflow:hidden}
   #home .teaser::before{top:9px;width:38px;height:3px;margin-left:-19px}
   #home .teaser b{font-size:clamp(40px,3.7vw,66px)!important;line-height:1.1}
@@ -867,7 +872,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
   #home .pc .ph{height:calc(var(--ph) - 262px - clamp(40px,3.7vw,66px) - 40px)!important}
 }
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .ofdk .ofdk-txt>h2.dkh{display:none!important}
   .ofdk-txt{top:calc(50% + 50px)!important}
   .ofdk-ad{margin-top:0!important;font-size:clamp(30px,2.7vw,42px)!important;line-height:1.45!important}
@@ -875,12 +880,12 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
   .ofdk-mail{font-size:clamp(32px,2.9vw,44px)!important}
 }
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .skdk .ln1{display:block;white-space:nowrap}
   .cm .skdk,.cm p.skdk{font-size:min(clamp(52px,5.2vw,84px), calc((100vw - var(--tx) - 60px) / 7.2))!important;line-height:1.08!important}
 }
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   .cm .skdk,.cm p.skdk{font-size:min(clamp(52px,5.2vw,84px), calc((100vw - var(--tx) - 60px) / 8.6))!important}
   .skdk em.ln1{margin-top:.18em}
   #home .teaser,#home .teaser b{text-align:center!important}
@@ -888,15 +893,15 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
   .ofdk-lbl{font-size:clamp(24px,2vw,32px)!important;font-weight:600!important;letter-spacing:.08em!important;margin:34px 0 6px!important;opacity:1}
 }
 
-@media (min-width:760px) and (min-aspect-ratio:1/1){#home .teaser{width:auto!important;max-width:none!important;margin:0!important;left:50%!important;right:auto!important}}
+@media (min-width:992px) and (min-aspect-ratio:1/1){#home .teaser{width:auto!important;max-width:none!important;margin:0!important;left:50%!important;right:auto!important}}
 
 /* desktop: beige marble behind the Corporate Office page (and its peeking title) */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   #home .office.pg,#home .ofdk{background:#efe4d0 var(--img-0) center/cover!important}
   #home .teaser.cream{background:#efe4d0 var(--img-0) center/cover!important}
 }
 
 /* desktop: beige marble on every page that isn't on the ivory marble */
-@media (min-width:760px) and (min-aspect-ratio:1/1){
+@media (min-width:992px) and (min-aspect-ratio:1/1){
   #landing,.hbg,.cm.full .card{background:#efe4d0 var(--img-0) center/cover!important}
 }

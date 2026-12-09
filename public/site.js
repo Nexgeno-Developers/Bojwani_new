@@ -20,7 +20,7 @@
 
   /* home: picture drifts as the pages scroll over it; logo bar turns solid, then leaves */
   var ofc=document.querySelector(".office");
-  if(ofc)home.addEventListener("scroll",function(){var r=ofc.getBoundingClientRect(),h=home.clientHeight,k=Math.max(0,Math.min(1,1-(r.top-home.getBoundingClientRect().top)/h));
+  if(ofc)home.addEventListener("scroll",function(){var r=ofc.getBoundingClientRect(),h=home.getBoundingClientRect().height,/* rect sizes: tablets scale the layout with CSS zoom */k=Math.max(0,Math.min(1,1-(r.top-home.getBoundingClientRect().top)/h));
     ofc.style.setProperty("--mp",k.toFixed(3));if(k>.85)ofc.classList.add("in3d");else if(k<.3)ofc.classList.remove("in3d")},{passive:true});
   home.addEventListener("scroll",function(){var y=home.scrollTop,h=home.clientHeight;
     if(!still&&img){img.style.transform="scale("+(1+Math.min(y/h,1)*.12).toFixed(3)+") translateY("+(-y*.06).toFixed(1)+"px)";img.style.animation="none"}
@@ -94,7 +94,7 @@
 
 /* desktop only: one mouse-wheel gesture = one page (keeps pages aligned) */
 (function(){
-  var mq=matchMedia("(min-width:760px) and (min-aspect-ratio:1/1)"),home=document.getElementById("home");
+  var mq=matchMedia("(min-width:992px) and (min-aspect-ratio:1/1)"),home=document.getElementById("home");
   if(!home)return;var locked=false,last=0,t;
   function pts(){var st=home.scrollTop,max=home.scrollHeight-home.clientHeight,a=[0];
     home.querySelectorAll(".sheet,.pg").forEach(function(e){var y=Math.round(e.getBoundingClientRect().top-home.getBoundingClientRect().top+st);if(y>a[a.length-1]+40)a.push(Math.min(y,max))});return a}
@@ -109,7 +109,7 @@
 })();
 
 /* desktop: shrink the CORPORATE OFFICE title only if it would not fit beside the picture */
-(function(){var mq=matchMedia("(min-width:760px) and (min-aspect-ratio:1/1)");
+(function(){var mq=matchMedia("(min-width:992px) and (min-aspect-ratio:1/1)");
 function fit(){var h=document.querySelector(".ofdk-title h2");if(!h)return;h.style.removeProperty("font-size");if(!mq.matches||!h.clientWidth)return;
 var fs=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>h.clientWidth+1&&fs>28&&n<80){fs-=1;n++;h.style.setProperty("font-size",fs+"px","important")}}
 addEventListener("resize",fit);addEventListener("hashchange",function(){setTimeout(fit,60)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,300);
