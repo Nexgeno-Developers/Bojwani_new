@@ -24,8 +24,9 @@ export const SETTING_GROUPS: FieldGroup[] = [
   {
     slug: "general",
     title: "General & SEO",
-    description: "Browser title, SEO description, share image, shared backgrounds and the small picture label.",
+    description: "Logo, browser title, SEO description, share image, shared backgrounds and the small picture label.",
     fields: [
+      { key: "site_logo", label: "Logo", type: "image", default: "/uploads/bhojwani-logo.png", help: "Shown on every page: the first screen, the top of Home and the top-left corner on tablets. Use a PNG with a transparent background, about 600 px wide or more." },
       { key: "site_title", label: "Browser / SEO title", type: "text", default: "Bhojwani Developers", help: "Shown in Google results and the browser tab." },
       { key: "meta_description", label: "SEO meta description", type: "textarea", default: "Bhojwani Developers, Mumbai. Homes built for generations." },
       { key: "favicon", label: "Favicon (browser tab icon)", type: "image", default: "", help: "Square image, e.g. 512×512 PNG, or an .ico file. Leave empty for none." },

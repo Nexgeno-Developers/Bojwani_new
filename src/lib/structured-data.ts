@@ -31,7 +31,7 @@ export function structuredData(s: Settings): string {
       name: s.site_title,
       description: s.meta_description,
       url: `${base}/`,
-      logo: `${base}/brand/logo.png`,
+      logo: abs(s.site_logo) || undefined,
       ...(images.length ? { image: images } : {}),
       ...(s.office_email ? { email: s.office_email } : {}),
       address: {

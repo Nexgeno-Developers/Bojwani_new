@@ -30,16 +30,6 @@ function letters(text: string, c: Counter) {
   ));
 }
 
-/** The animated logo: the "B", the line under it, then the letters B-H-O-J-W-A-N-I (masks in /public/brand). */
-const LOGO_PARTS: { cls: string; left: number; top: number; width: number; height: number; file: string; i?: number }[] = [
-  { cls: "lp lb", left: 37.188, top: 0, width: 25.938, height: 66.572, file: "logo-b.png" },
-  { cls: "lp ll", left: 0, top: 66.572, width: 100, height: 3.683, file: "logo-line.png" },
-  ...[
-    [0.156, 10.0], [13.594, 10.312], [27.5, 11.719], [41.25, 6.094],
-    [50.469, 16.25], [67.656, 11.406], [82.031, 10.938], [97.188, 2.656],
-  ].map(([left, width], i) => ({ cls: "lp lt", left, top: 70.255, width, height: 29.745, file: `logo-l${i}.png`, i })),
-];
-
 const Arrow = () => (
   <svg viewBox="0 0 16 16" fill="none" stroke="#fff" strokeWidth="1.6"><path d="M2 8h11M9 4l4 4-4 4" /></svg>
 );
@@ -54,6 +44,7 @@ const BackBar = () => (
 
 export default async function SitePage() {
   const { settings: s, ethos, homes, upcoming, documents } = await getSiteContent();
+  const logo = s.site_logo || "/uploads/bhojwani-logo.png";
 
   const Ai = ({ className = "" }: { className?: string }) =>
     s.artist_label ? <span className={`ai ${className}`.trim()} aria-hidden="true">{s.artist_label}</span> : null;
@@ -88,19 +79,8 @@ export default async function SitePage() {
           <div className="veil" />
           <Ai />
           <a className="brand" href="#landing" aria-label="Bhojwani — replay">
-            <span className="logo-anim" id="logoAnim" role="img" aria-label="Bhojwani">
-              {LOGO_PARTS.map((p) => (
-                <span
-                  key={p.file}
-                  className={p.cls}
-                  style={{
-                    left: `${p.left}%`, top: `${p.top}%`, width: `${p.width}%`, height: `${p.height}%`,
-                    WebkitMaskImage: `url(/brand/${p.file})`, maskImage: `url(/brand/${p.file})`,
-                    ...(p.i !== undefined ? { "--i": p.i } : {}),
-                  } as Css}
-                />
-              ))}
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="logo logo-anim" id="logoAnim" src={logo} alt="Bhojwani" />
           </a>
           <div className="dkpic dk-only" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -128,9 +108,11 @@ export default async function SitePage() {
         {/* ---------- home: heading, then one page per section ---------- */}
         <section className="screen" id="home" hidden aria-label="Home">
           <div className="hbg" aria-hidden="true"><i id="hbgImg" /><Ai /></div>
+          {/* tablets (768px to 991px): the logo stays at the top left on every section */}
+          <a className="tlogo" href="#landing" aria-label="Bhojwani, go to first page"><img className="logo" src={logo} alt="" /></a>
           <div className="hc">
             <div className="hbar" id="hbar">
-              <a className="brand2" href="#landing" aria-label="Bhojwani, go to first page"><span className="logo" /></a>
+              <a className="brand2" href="#landing" aria-label="Bhojwani, go to first page"><img className="logo" src={logo} alt="" /></a>
             </div>
             <div className="intro">
               <h1 className="rise-in" style={{ "--d": ".45s" } as Css}>{s.home_heading} <em>{s.home_heading_em}</em></h1>
@@ -366,7 +348,7 @@ export default async function SitePage() {
       )}
 
       <script id="docsData" type="application/json" dangerouslySetInnerHTML={{ __html: json(docs) }} />
-      <Script src="/site.js?v=4" strategy="afterInteractive" />
+      <Script src="/site.js?v=5" strategy="afterInteractive" />
     </>
   );
 }

@@ -49,7 +49,7 @@ const UPCOMING = [
 /** Every file of prisma/seed-assets that the website uses. */
 const FILES = [
   "marble-ivory.jpg", "marble-beige.jpg", "landing-kismat.jpg", "home-hero.jpg", "office-samir-complex.jpg",
-  "the-grand-sketch.jpg", "background-music.mp3",
+  "the-grand-sketch.jpg", "background-music.mp3", "bhojwani-logo.png",
   ...HOMES.map((h) => h.image),
   ...DOCUMENTS.flatMap((d) => [d.pdf, ...d.pages]),
 ];
