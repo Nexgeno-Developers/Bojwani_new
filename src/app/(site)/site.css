@@ -27,7 +27,7 @@ body{margin:0;background:var(--ivory);color:var(--gold-ink);font-family:var(--sa
 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,244,236,.55) 0%,rgba(248,244,236,0) 18%,rgba(248,244,236,0) 78%,rgba(248,244,236,.35) 100%);pointer-events:none}
 
 .brand{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);left:max(18px,env(safe-area-inset-left,0px));padding:0;}
-.logo{display:block;width:100px;height:auto;max-width:none}
+.logo{display:block;width:80px;height:auto;max-width:none}
 @keyframes sheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
 
 /* logo on the first screen: settles in (tap it to play again) */
@@ -64,7 +64,7 @@ body{margin:0;background:var(--ivory);color:var(--gold-ink);font-family:var(--sa
 .hc{position:relative;z-index:1;margin-top:calc(-1 * var(--ph))}
 .hbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 16px) max(18px,env(safe-area-inset-right,0px)) 12px max(18px,env(safe-area-inset-left,0px));transition:background .4s,box-shadow .4s}
 .hbar.solid{background:rgba(248,244,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(201,164,82,.35)}
-.hbar .logo{width:92px}
+.hbar .logo{width:74px}
 .hbar .back{display:grid;place-items:center;width:36px;height:36px;margin-right:-8px;color:var(--gold-ink);text-decoration:none}
 .intro{height:calc(var(--ph) - 150px);min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(22px,env(safe-area-inset-right,0px)) 26px max(22px,env(safe-area-inset-left,0px))}
 .intro .eye{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-ink);font-weight:500}
@@ -359,8 +359,8 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
   body{background:#efe8dc}
   .phone{max-width:none!important;width:100%;height:100svh!important;margin:0!important;box-shadow:none!important;--ph:100svh!important;--gx:max(48px,calc((100vw - 1180px) / 2))}
   #home{scroll-snap-type:y proximity}
-  .logo{width:132px}
-  .hbar .logo{width:116px}
+  .logo{width:110px}
+  .hbar .logo{width:93px}
   .hbar{padding-left:var(--gx)!important;padding-right:var(--gx)!important;padding-top:24px!important}
   .brand{top:28px;left:40px}
   .enter{right:40px!important;padding:8px 8px 8px 16px!important;gap:10px!important}
@@ -578,7 +578,7 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
   .hbg::after{display:none!important}
   .hbg i{left:auto!important;right:6%!important;width:calc(var(--ph) * 1000 / 1186)!important;background-size:cover!important;background-position:center!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
   .hbar{padding-left:40px!important;padding-top:28px!important}
-  .hbar .logo{width:104px!important}
+  .hbar .logo{width:110px!important}
   .intro h1.rise-in{display:none!important}
   .intro .dkh{display:block;max-width:none!important}
   #home{scroll-snap-type:y mandatory!important}
@@ -904,6 +904,12 @@ button.appr{background:none;border:0;padding:0;font-family:var(--sans);cursor:po
 @media (min-width:768px) and (max-width:991px){
   /* sizes divided by --z: the tablet layout is enlarged by --z, the logo keeps one real size */
   .tlogo{display:block;position:fixed;z-index:60;top:calc(22px / var(--z,1));left:calc(24px / var(--z,1));padding:calc(5px / var(--z,1)) calc(7px / var(--z,1));border-radius:calc(8px / var(--z,1));background:rgba(255,252,245,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(80,60,20,.12);text-decoration:none;transition:opacity .4s}
-  .tlogo .logo{width:calc(92px / var(--z,1))}
+  .tlogo .logo{width:calc(74px / var(--z,1))}
   #home:has(#hbar:not(.gone)) .tlogo{opacity:0;pointer-events:none}
+}
+
+/* desktop: logo lines up with the left edge of the building picture, with space above it */
+@media (min-width:992px) and (min-aspect-ratio:1/1){
+  #landing .brand{left:6.5vw!important;top:10px!important}
+  .hbar{padding-left:6.5vw!important;padding-top:10px!important}
 }
