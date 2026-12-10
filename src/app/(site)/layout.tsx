@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
+import crypto from "node:crypto";
 import { getSettings } from "@/lib/content";
 import "./site.css";
 
@@ -6,16 +8,22 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
+  // Share links must point at the address the site is really served from, so the
+  // preview image is fetched from this server (a stale "Website address" gave 404s).
   let base: URL | undefined;
+  const h = await headers();
+  const host = (h.get("x-forwarded-host") || h.get("host") || "").split(",")[0].trim();
+  const proto = (h.get("x-forwarded-proto") || "").split(",")[0].trim() || (/^(localhost|127\.|\[::1\])/.test(host) ? "http" : "https");
   try {
-    base = s.site_url ? new URL(s.site_url) : undefined;
+    base = host ? new URL(`${proto}://${host}`) : s.site_url ? new URL(s.site_url) : undefined;
   } catch {
     base = undefined;
   }
   // Link previews (WhatsApp, LinkedIn, Facebook, X) show og:image, not the favicon.
-  // Those apps cannot show SVG or ICO files, so such a favicon is skipped.
-  const raster = (u: string) => (u && !/\.(svg|ico)(\?|$)/i.test(u) ? u : "");
-  const shareImage = raster(s.share_image) || raster(s.landing_image) || raster(s.favicon);
+  // /share-image sends the admin's "Share image" (else the favicon), enlarged onto a white
+  // square when it is too small or an SVG / ICO. ?v= changes with the image, so apps fetch it afresh.
+  const chosen = s.share_image || s.favicon || "/uploads/bhojwani-share.png";
+  const shareImage = `/share-image?v=${crypto.createHash("sha1").update(chosen).digest("hex").slice(0, 8)}`;
   const shareTitle = s.share_title || s.site_title;
   return {
     metadataBase: base,
@@ -33,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
       ...(shareImage ? { images: [{ url: shareImage, alt: shareTitle }] } : {}),
     },
     twitter: {
-      card: s.share_image ? "summary_large_image" : "summary",
+      card: "summary",
       title: shareTitle,
       description: s.meta_description,
       ...(shareImage ? { images: [shareImage] } : {}),
