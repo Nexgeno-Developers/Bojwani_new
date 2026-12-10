@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
 import crypto from "node:crypto";
 import { getSettings } from "@/lib/content";
+import { requestOrigin } from "@/lib/site-url";
 import "./site.css";
 
 export const dynamic = "force-dynamic";
@@ -11,11 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
   // Share links must point at the address the site is really served from, so the
   // preview image is fetched from this server (a stale "Website address" gave 404s).
   let base: URL | undefined;
-  const h = await headers();
-  const host = (h.get("x-forwarded-host") || h.get("host") || "").split(",")[0].trim();
-  const proto = (h.get("x-forwarded-proto") || "").split(",")[0].trim() || (/^(localhost|127\.|\[::1\])/.test(host) ? "http" : "https");
   try {
-    base = host ? new URL(`${proto}://${host}`) : s.site_url ? new URL(s.site_url) : undefined;
+    base = new URL(await requestOrigin(s));
   } catch {
     base = undefined;
   }

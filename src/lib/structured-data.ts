@@ -5,8 +5,8 @@ import { siteUrl } from "./site-url";
  * schema.org data for search engines, built from the admin settings.
  * Returned as a JSON string that is safe to put inside a <script type="application/ld+json">.
  */
-export function structuredData(s: Settings): string {
-  const base = siteUrl(s);
+export function structuredData(s: Settings, origin?: string): string {
+  const base = origin || siteUrl(s);
   const abs = (u: string) => (!u ? undefined : /^https?:\/\//i.test(u) ? u : base + (u.startsWith("/") ? u : "/" + u));
 
   // "Samir Complex, 1st Floor / St Andrew’s Road, Bandra West / Mumbai 400050"

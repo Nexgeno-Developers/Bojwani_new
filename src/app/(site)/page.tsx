@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Script from "next/script";
 import { getSiteContent, lines } from "@/lib/content";
 import { structuredData } from "@/lib/structured-data";
+import { requestOrigin } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
@@ -70,7 +71,7 @@ export default async function SitePage() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: vars }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(s) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(s, await requestOrigin(s)) }} />
 
       <div className="phone">
         {/* ---------- first screen ---------- */}
