@@ -3,15 +3,20 @@ import { requireAdmin } from "@/lib/auth";
 import { logoutAction } from "@/lib/actions";
 import { SETTING_GROUPS } from "@/lib/cms-schema";
 import NavLink from "@/components/admin/NavLink";
+import { getSettings } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const me = await requireAdmin();
+  const logo = (await getSettings()).site_logo || "/uploads/bhojwani-logo.png";
   return (
     <div className="shell">
       <aside className="side">
-        <Link href="/admin" className="brand-mark small">BHOJWANI</Link>
+        <Link href="/admin" className="brand-logo-link" aria-label="Bhojwani admin home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="brand-logo small" src={logo} alt="Bhojwani" />
+        </Link>
         <nav className="side-nav">
           <NavLink href="/admin">Dashboard</NavLink>
           <div className="side-h">Page sections</div>

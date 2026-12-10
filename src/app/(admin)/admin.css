@@ -158,3 +158,8 @@ details textarea { margin-top: 6px; }
 .page-item figcaption { display: flex; align-items: center; justify-content: space-between; gap: 2px; margin-top: 4px; }
 .page-item .btn.icon { width: 24px; height: 24px; padding: 0; font-size: 13px; }
 .file-tile { display: grid; place-items: center; width: 100%; aspect-ratio: 4/3; background: #f0ebe2; color: var(--muted, #7a6847); font-weight: 600; letter-spacing: .12em; text-decoration: none; }
+
+/* Bhojwani logo (the "Logo" image from General & SEO) */
+.brand-logo { display: block; width: 150px; max-width: 70%; height: auto; margin: 0 auto 6px; }
+.brand-logo-link { display: block; margin: 0 4px 18px; padding: 12px 14px; background: #fff; border-radius: 10px; text-decoration: none; }
+.brand-logo.small { width: 96px; max-width: 100%; margin: 0 auto; }
