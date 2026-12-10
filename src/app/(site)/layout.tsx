@@ -46,6 +46,8 @@ export async function generateMetadata(): Promise<Metadata> {
     ...(s.favicon ? { icons: { icon: s.favicon, shortcut: s.favicon, apple: s.favicon } } : {}),
     appleWebApp: { capable: true, title: s.site_title, statusBarStyle: "default" },
     formatDetection: { telephone: false },
+    // Google Search Console ownership check
+    verification: { google: "X_vjL81fFOJvr8HFtIyIAZrHE37Dl0YBDgrCtDfG-C4" },
   };
 }
 
@@ -58,6 +60,14 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Google Tag Manager (GTM-T25XDPJ9) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
+          }}
+        />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T25XDPJ9" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
@@ -67,6 +77,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body suppressHydrationWarning>
+        {/* Google Tag Manager for visitors without JavaScript */}
+        <noscript>
+          <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T25XDPJ9" height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
+        </noscript>
         {/* Tablets show the phone layout scaled up: --z = width / 430 upright, min(width / 430, height / 600) sideways (see site.css) */}
         <script
           dangerouslySetInnerHTML={{
