@@ -919,3 +919,8 @@ body:has(#sketch:not([hidden])) #snd,body:has(#docView:not([hidden])) #snd,body:
 #landing.slideout{transition:transform .85s cubic-bezier(.65,0,.35,1);transform:translateY(-100%)}
 #home.slidein{z-index:2;animation:slideUpIn .85s cubic-bezier(.65,0,.35,1) both}
 @keyframes slideUpIn{from{transform:translateY(100%)}to{transform:none}}
+
+/* home back to the first screen: the reverse slide (scrolling up at the top of home) */
+#landing.slidedown{z-index:2;animation:slideDownIn .85s cubic-bezier(.65,0,.35,1) both}
+#home.slideaway{transition:transform .85s cubic-bezier(.65,0,.35,1);transform:translateY(100%)}
+@keyframes slideDownIn{from{transform:translateY(-100%)}to{transform:none}}

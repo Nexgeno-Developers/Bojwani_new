@@ -30,6 +30,23 @@
     land.addEventListener("touchstart",function(e){ty=e.touches[0].clientY},{passive:true});
     land.addEventListener("touchmove",function(e){if(ty!==null&&ty-e.touches[0].clientY>40){ty=null;go()}},{passive:true});
     addEventListener("keydown",function(e){if(!land.hidden&&["ArrowDown","PageDown"," ","Spacebar"].indexOf(e.key)>-1&&!(e.target&&e.target.closest&&e.target.closest("a,button,input,textarea,select"))){e.preventDefault();go()}});
+
+    /* and back: scrolling up at the very top of the home screen slides the first screen down again */
+    var backReady=0,back=function(){if(home.hidden||land.hidden===false||Date.now()<backReady||home.scrollTop>2)return;backReady=Date.now()+1600;
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches){location.hash="#landing";return}
+      land.hidden=false;land.classList.add("slidedown");home.classList.add("slideaway");
+      setTimeout(function(){location.hash="#landing";land.classList.remove("slidedown");home.classList.remove("slideaway")},850)};
+    window.bjBack=back;
+    addEventListener("hashchange",function(){if(!home.hidden)backReady=Date.now()+900});
+    var desk=matchMedia("(min-width:992px) and (min-aspect-ratio:1/1)");
+    /* phones / tablets with a mouse or trackpad (desktop wheel scrolling is handled further down) */
+    home.addEventListener("wheel",function(e){if(!desk.matches&&e.deltaY<-4&&home.scrollTop<=2)back()},{passive:true});
+    var hy=null;
+    home.addEventListener("touchstart",function(e){hy=home.scrollTop<=2?e.touches[0].clientY:null},{passive:true});
+    home.addEventListener("touchmove",function(e){if(hy!==null&&e.touches[0].clientY-hy>60&&home.scrollTop<=2){hy=null;back()}},{passive:true});
+    addEventListener("keydown",function(e){if(!home.hidden&&home.scrollTop<=2&&["ArrowUp","PageUp"].indexOf(e.key)>-1&&!(e.target&&e.target.closest&&e.target.closest("input,textarea,select"))){e.preventDefault();back()}});
+    /* the Bhojwani logo links (#landing) slide back the same way */
+    home.querySelectorAll("a[href='#landing']").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();home.scrollTo({top:0,behavior:"smooth"});var n=0,w=function(){if(home.scrollTop<=2||n++>40){backReady=0;back()}else setTimeout(w,50)};w()})});
   }
   var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hasIO="IntersectionObserver" in window;
@@ -108,19 +125,40 @@
   document.addEventListener("visibilitychange",function(){if(document.hidden){a.pause()}else if(started&&want){play()}});
 })();
 
-/* desktop only: one mouse-wheel gesture = one page (keeps pages aligned) */
+/* desktop only: wheel scrolling moves whole pages (keeps pages aligned).
+   Mouse wheel: one click = one page, straight away (a click during a slide moves on one more page).
+   Trackpad: one swipe = one page. */
 (function(){
   var mq=matchMedia("(min-width:992px) and (min-aspect-ratio:1/1)"),home=document.getElementById("home");
-  if(!home)return;var locked=false,last=0,t;
+  if(!home)return;
+  var target=-1,idle=0,acc=0,padLock=false,last=0,lastStep=0,t;
   function pts(){var st=home.scrollTop,max=home.scrollHeight-home.clientHeight,a=[0];
     home.querySelectorAll(".sheet,.pg").forEach(function(e){var y=Math.round(e.getBoundingClientRect().top-home.getBoundingClientRect().top+st);if(y>a[a.length-1]+40)a.push(Math.min(y,max))});return a}
-  function unlock(){clearTimeout(t);t=setTimeout(function(){if(Date.now()-last<160){unlock()}else{locked=false}},160)}
+  function nearest(a,st){var i=0;for(var k=0;k<a.length;k++){if(Math.abs(a[k]-st)<Math.abs(a[i]-st))i=k}return i}
+  /* the slide counts as finished once the page has stopped moving */
+  function settle(){clearTimeout(idle);idle=setTimeout(function(){target=-1},180)}
+  home.addEventListener("scroll",function(){if(target>-1)settle()},{passive:true});
+  function step(dir,n){
+    var a=pts(),st=home.scrollTop,from=target>-1?target:nearest(a,st),j=from+dir*(n||1);
+    if(j>=a.length)j=a.length-1;if(j<0&&from+dir>=0)j=0;
+    if(j<0){if(target<0&&st<=2){if(window.bjBack)window.bjBack()}else{target=0;home.scrollTo({top:0,behavior:"smooth"});settle()}return}
+    if(j>=a.length)return;
+    target=j;home.scrollTo({top:a[j],behavior:"smooth"});settle();
+  }
+  function padUnlock(){clearTimeout(t);t=setTimeout(function(){if(Date.now()-last<160){padUnlock()}else{padLock=false}},160)}
   home.addEventListener("wheel",function(e){
     if(!mq.matches||e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
-    e.preventDefault();last=Date.now();if(locked||Math.abs(e.deltaY)<2)return;
-    var a=pts(),st=home.scrollTop,i=0;for(var k=0;k<a.length;k++){if(Math.abs(a[k]-st)<Math.abs(a[i]-st))i=k}
-    var j=i+(e.deltaY>0?1:-1);if(j<0||j>=a.length)return;
-    locked=true;home.scrollTo({top:a[j],behavior:"smooth"});setTimeout(unlock,650);
+    e.preventDefault();var d=e.deltaY,now=Date.now();last=now;if(Math.abs(d)<1)return;
+    var notch=e.deltaMode===1||Math.abs(d)>=50;
+    if(notch){
+      /* one wheel click = exactly one page, however big its deltaY. Events closer than 300ms
+         count as the same click (some mice send a burst per click); a later click while a page is
+         still sliding moves on one more page. */
+      if(now-lastStep<300)return;lastStep=now;acc=0;step(d>0?1:-1);return;
+    }
+    /* trackpad: add up the small steps, move one page per swipe */
+    if(padLock)return;acc+=d;
+    if(Math.abs(acc)>=40){var dir=acc>0?1:-1;acc=0;padLock=true;step(dir);setTimeout(padUnlock,650)}
   },{passive:false});
 })();
 
